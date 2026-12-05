@@ -1,0 +1,170 @@
+[
+  {
+    "objectID": "Macro1-TA-Session-1.html",
+    "href": "Macro1-TA-Session-1.html",
+    "title": "RとQuartoを使ってレポートを書く 1",
+    "section": "",
+    "text": "第1回と第2回のTAセッションではRとQuartoを用いて、レポート課題を完成させるために必要なスキルと知識を身につけることを目的とします。\n主な目標\n\n.qmd（Quarto Markdown）ファイルの構造とワークフローを理解すること。\n.qmdファイルを執筆し、整ったPDFレポートとして出力・提出できるようにすること。\nRの基本的な文法、データ処理、可視化に慣れ、再現可能なドキュメント内で活用できるようにすること。\n\n\n\n\nTAセッション1\n\n計算プロセスの理解：ソースコードから実行、メモリ管理、出力生成までの流れを学ぶ。\nQuartoの導入：ドキュメント構造、YAMLヘッダー、レンダリング設定の基礎を理解する。\nRコードチャンクの記述方法と、結果（図・表・計算結果）の埋め込み方を学ぶ。\n\nTAセッション2\n\nプロジェクト構成とファイルパスの管理方法を学ぶ。\nRの基本プログラミング：配列、データフレーム、グラフ描画の操作。\n.qmdファイルをPDFにレンダリングし、コンパイルエラーを解決する方法を習得する。\n\n\n\n\nTAセッションに参加する前に、以下のソフトウェアを各自のPCにインストールしておいてください。\n\nVisual Studio Code (VS Code)：コード編集およびQuartoドキュメント作成用エディタ\nQuarto：レポートをPDFやHTMLにレンダリングするためのドキュメントツール\nR：プログラミング言語（数値計算・データ分析・可視化に使用）"
+  },
+  {
+    "objectID": "Macro1-TA-Session-1.html#taセッション12の目的",
+    "href": "Macro1-TA-Session-1.html#taセッション12の目的",
+    "title": "RとQuartoを使ってレポートを書く 1",
+    "section": "",
+    "text": "第1回と第2回のTAセッションではRとQuartoを用いて、レポート課題を完成させるために必要なスキルと知識を身につけることを目的とします。\n主な目標\n\n.qmd（Quarto Markdown）ファイルの構造とワークフローを理解すること。\n.qmdファイルを執筆し、整ったPDFレポートとして出力・提出できるようにすること。\nRの基本的な文法、データ処理、可視化に慣れ、再現可能なドキュメント内で活用できるようにすること。"
+  },
+  {
+    "objectID": "Macro1-TA-Session-1.html#セッション内容",
+    "href": "Macro1-TA-Session-1.html#セッション内容",
+    "title": "RとQuartoを使ってレポートを書く 1",
+    "section": "",
+    "text": "TAセッション1\n\n計算プロセスの理解：ソースコードから実行、メモリ管理、出力生成までの流れを学ぶ。\nQuartoの導入：ドキュメント構造、YAMLヘッダー、レンダリング設定の基礎を理解する。\nRコードチャンクの記述方法と、結果（図・表・計算結果）の埋め込み方を学ぶ。\n\nTAセッション2\n\nプロジェクト構成とファイルパスの管理方法を学ぶ。\nRの基本プログラミング：配列、データフレーム、グラフ描画の操作。\n.qmdファイルをPDFにレンダリングし、コンパイルエラーを解決する方法を習得する。"
+  },
+  {
+    "objectID": "Macro1-TA-Session-1.html#事前準備",
+    "href": "Macro1-TA-Session-1.html#事前準備",
+    "title": "RとQuartoを使ってレポートを書く 1",
+    "section": "",
+    "text": "TAセッションに参加する前に、以下のソフトウェアを各自のPCにインストールしておいてください。\n\nVisual Studio Code (VS Code)：コード編集およびQuartoドキュメント作成用エディタ\nQuarto：レポートをPDFやHTMLにレンダリングするためのドキュメントツール\nR：プログラミング言語（数値計算・データ分析・可視化に使用）"
+  },
+  {
+    "objectID": "Macro1-TA-Session-1.html#プログラミングとは何か",
+    "href": "Macro1-TA-Session-1.html#プログラミングとは何か",
+    "title": "RとQuartoを使ってレポートを書く 1",
+    "section": "プログラミングとは何か",
+    "text": "プログラミングとは何か\nプログラミングは簡単に言うと\n\nコンピュータに実行させる処理の順番を示すプログラムを「人間が理解できる言葉」で書く\n\nことです。つまり「こういうことをしてください」とコンピュータに命令する命令書を書くことです。\n\n\nCode\n# ============================================================\n# Plot value functions\n# ============================================================\n\nt_selected &lt;- c(1, 4, 7, 10)\nz_selected &lt;- c(1, 5, 10)\n\nplot_data &lt;- do.call(\n  rbind,\n  lapply(t_selected, function(t) {\n\n    do.call(\n      rbind,\n      lapply(z_selected, function(i_z) {\n\n        data.frame(\n          asset = model$a_grid,\n          value = model$V[, i_z, t],\n          z = factor(\n            paste0(\"z\", i_z),\n            levels = paste0(\"z\", z_selected)\n          ),\n          t = factor(\n            paste0(\"t = \", t),\n            levels = paste0(\"t = \", t_selected)\n          )\n        )\n      })\n    )\n  })\n)\n\nggplot(\n  plot_data,\n  aes(\n    x = asset,\n    y = value,\n    color = z,\n    linetype = z\n  )\n) +\n  geom_line(linewidth = 0.8) +\n  facet_wrap(~ t, ncol = 2) +\n  scale_color_manual(\n    values = c(\n      \"z1\"  = \"#E69F00\",  # orange\n      \"z5\"  = \"#56B4E9\",  # sky blue\n      \"z10\" = \"#009E73\"   # bluish green\n    ),\n  labels = c(\n      \"z1\"  = \"z = 1\",\n      \"z5\"  = \"z = 5\",\n      \"z10\" = \"z = 10\"\n    )\n  ) +\n  scale_linetype_manual(\n    values = c(\n      \"z1\"  = \"solid\",\n      \"z5\"  = \"dashed\",\n      \"z10\" = \"dotted\"\n    ),\n    labels = c(\n      \"z1\"  = \"z = 1\",\n      \"z5\"  = \"z = 5\",\n      \"z10\" = \"z = 10\"\n    )\n  ) +\n  labs(\n    x = \"Asset x\",\n    y = NULL,\n    color = NULL,\n    linetype = NULL\n  ) +\n  theme_minimal() +\n  theme(\n    legend.position = \"bottom\",\n    panel.grid.minor = element_blank()\n  )\n\n\n\n\n\n\n\n\nFigure 1: Value function for different values of \\(z\\).\n\n\n\n\n\nplotやforなど、英語で書かれている部分があることがわかります。\nこれが人間が読める言葉で書かれているPCへの命令書です。\n実行するとプロットが出てきます。このプロットを作成するために\nfor ....\n\nend\n\nplot...\nという命令書を人間が書きます。\nそれを実行することでコンピュータ側はそれを自分たちが理解できる0と1の羅列に落とし込んでいき、内部で演算処理をして最終的に画面にプロットを表示してくれているわけです。"
+  },
+  {
+    "objectID": "Macro1-TA-Session-1.html#rquartovscodeの役割",
+    "href": "Macro1-TA-Session-1.html#rquartovscodeの役割",
+    "title": "RとQuartoを使ってレポートを書く 1",
+    "section": "R、Quarto、VSCodeの役割",
+    "text": "R、Quarto、VSCodeの役割\n\nRというプログラミング言語を使ってその命令書を書いていきます。\nQuartoにそのコードを埋め込むことできれいなレポートを作ることができます。\nVSCodeはその2つを動かす土台です。"
+  },
+  {
+    "objectID": "Macro1-TA-Session-1.html#プログラミングのコツ",
+    "href": "Macro1-TA-Session-1.html#プログラミングのコツ",
+    "title": "RとQuartoを使ってレポートを書く 1",
+    "section": "プログラミングのコツ",
+    "text": "プログラミングのコツ\n\n何をするのかのワークフローを一旦書いてみる。\n\nマクロIVでのテンプレートの例だと\n\nパラメータや最小・最大値、結果の格納庫を作る。\n効用関数を定義する。\n反復命令のコードを作る。価値関数の初期値を定義し、グリッドの数だけfor文を使って価値関数を反復計算させる。\nTechnology shock \\(z\\) で総和をとることで期待値を計算する。\n\n最初に何をするのかをあらかじめ書いておくことをお勧めします。自分の頭で手順がはっきりしていないものをプログラミングするのは難しいです。"
+  },
+  {
+    "objectID": "Macro1-TA-Session-1.html#pcの頭の良さを過大評価しない",
+    "href": "Macro1-TA-Session-1.html#pcの頭の良さを過大評価しない",
+    "title": "RとQuartoを使ってレポートを書く 1",
+    "section": "PCの「頭の良さ」を過大評価しない。",
+    "text": "PCの「頭の良さ」を過大評価しない。\n\nPCは正直言うと電卓のでかい版なので、そんなに大したことはできません(でも工夫することで難しい計算をしてくれます)。\nきちんと命令書を書いてあげないとうまく動いてくれません。\nうまく動かないときは命令書がPCにとってわかりにくいことが問題です。\nRならRの、QuartoならQuartoの「書き方のルール」があります。それをしっかりと守りましょう。"
+  },
+  {
+    "objectID": "Macro1-TA-Session-1.html#quartoとは",
+    "href": "Macro1-TA-Session-1.html#quartoとは",
+    "title": "RとQuartoを使ってレポートを書く 1",
+    "section": "Quartoとは?",
+    "text": "Quartoとは?\n\nQuartoは、R Markdownをもとに開発された、オープンソースの科学・技術文書出版システムです。\nQuartoをつかってqmdファイルにコードとその結果、そして文章を一つの文書としてまとめてることができます．\nQuartoは文章、数式、文献引用、Julia, R, Pythonなどの計算コードを一つの原稿で管理できます.\n\nQuartoの背景には、Donald KnuthのLiterate Programmingと、計算結果を文書に結びつける再現可能な研究の伝統があります。\n\n\n\n\n\n\n\nflowchart TD\n    A[\"1984年：Literate Programming&lt;br&gt;プログラムと説明の一体化\"]\n    B[\"2002年：Sweave&lt;br&gt;RとLaTeXの統合\"]\n    C[\"2004年：Markdown&lt;br&gt;簡潔な文書記述形式\"]\n    D[\"2006年：Pandoc&lt;br&gt;文書形式の相互変換\"]\n    E[\"2011–2012年：knitr&lt;br&gt;計算コードと文書の統合\"]\n    F[\"2014年：R Markdown&lt;br&gt;再現可能な文書作成\"]\n    G[\"2014–2021年：R Markdown Ecosystem&lt;br&gt;bookdown・blogdown・xaringan\"]\n    H[\"2022年：Quarto&lt;br&gt;言語非依存の科学・技術出版システム\"]\n\n    A --&gt; B --&gt; C --&gt; D --&gt; E --&gt; F --&gt; G --&gt; H\n\n    classDef quarto fill:#4479B2,color:#ffffff,stroke:#326096\n    class H quarto\n\n\n\n\nFigure 2: Quartoに至る技術と思想の発展\n\n\n\n\n\n\n\n\n\n\n\n\nflowchart TD\n    LP[\"1984年&lt;br&gt;Literate Programming\"]\n    SW[\"2002年&lt;br&gt;Sweave\"]\n    MD[\"2004年&lt;br&gt;Markdown\"]\n    PD[\"2006年&lt;br&gt;Pandoc\"]\n    KN[\"2011–2012年&lt;br&gt;knitr\"]\n    RM[\"2014年&lt;br&gt;R Markdown\"]\n    BD[\"bookdown\"]\n    BL[\"blogdown\"]\n    XA[\"xaringan\"]\n    QT[\"2022年&lt;br&gt;Quarto\"]\n\n    LP --&gt; SW\n    SW --&gt; KN\n    MD --&gt; PD\n    MD --&gt; KN\n    KN --&gt; RM\n    PD --&gt; RM\n    RM --&gt; BD\n    RM --&gt; BL\n    RM --&gt; XA\n    BD --&gt; QT\n    BL --&gt; QT\n    XA --&gt; QT\n    RM --&gt; QT\n\n    classDef quarto fill:#4479B2,color:#ffffff,stroke:#326096\n    class QT quarto\n\n\n\n\nFigure 3: Quartoの技術的・思想的系譜\n\n\n\n\n\nQuartoは8ページ分のテキストが印刷された用紙を両面に4ページずつ印刷し、それを2つ折りにして4枚の紙片を作る書籍または小冊子の形式のことを指しています．\n\n\n\nQuarto（四折判）\n\n\nQuarto FAQ によれば、この名前には出版史に由来する名称を選ぶという意図があったようです。FAQでは、1452–1453年頃にグーテンベルクが印刷したとされるヨーロッパで知られている最古の印刷本 Sibyllenbuch がQuarto形式であり，それが一つの回答として紹介されています。\n\nAbout Quarto\nJJ Allaire, Announcing Quarto, a new scientific and technical publishing system (2022)\nYihui Xie, A Brief History of R Markdown (2021)\nJohn MacFarlane, Twenty Years of Pandoc\nQuarto FAQ"
+  },
+  {
+    "objectID": "Macro1-TA-Session-1.html#quartoの構造",
+    "href": "Macro1-TA-Session-1.html#quartoの構造",
+    "title": "RとQuartoを使ってレポートを書く 1",
+    "section": "Quartoの構造",
+    "text": "Quartoの構造\nQuartoで作成されるqmdファイル .qmd の中身は大きく次の3つの領域に分けられます\n\nYAMLヘッダー\nコードチャンク\nテキスト\n\n\nYAMLヘッダー\nYAMLヘッダーは\n\n文書のタイトル、著者、作成日などのメタ情報\n文書全体のフォーマットやスタイルを指定する情報\n\nを文書の最初に指定するものです。YAMLヘッダーは ---と---の間に書く必要があります。\nYAMLヘッダーは必ずファイルの一番上に置かなければなりません. コードやテキストよりも前に書く必要があります．\nYAMLヘッダーは例えば以下のような形をとります.\n---\ntitle: \"Exercise 0: Life Cycle Model\"\ndate: today\ndate-format: \"YYYY年M月D日\"\nauthor: YOUR NAME\nexecute: \n  echo: false\n  warning: false\n  message: false\nformat: typst\nengine: knitr #julia for Julia, jupyter for Python\nbrand:\n  typography:      \n    fonts:\n      - family: Noto Serif JP\n        source: google\n      - family: IBM Plex Sans JP\n        source: google\n    base: Noto Serif JP\n    headings:\n      family: IBM Plex Sans JP\n      weight: regular\nnumber-sections: true\n---\nYAMLヘッダーの最初の以下の部分でタイトル、日付、著者の情報を記述しています。\ntitle: \"Exercise 0: Life Cycle Model\"\ndate: today\ndate-format: \"YYYY年M月D日\"\nauthor: YOUR NAME\n次の部分でコードチャンクの設定や出力(typst)の設定をしています。\nexecute: \n  echo: false\n  warning: false\n  message: false\nformat: typst\nengine: knitr #julia for Julia, jupyter for Python\nそして, この部分で文書全体のフォーマット設定をしています。\nbrand:\n  typography:      \n    fonts:\n      - family: Noto Serif JP\n        source: google\n      - family: IBM Plex Sans JP\n        source: google\n    base: Noto Serif JP\n    headings:\n      family: IBM Plex Sans JP\n      weight: regular\nnumber-sections: true\n\n\n\n\n\n\nImportant\n\n\n\n課題レポートではレポートの解答テンプレートの YAMLヘッダーをコピペすることを推奨します。 変更する部分は\nauthor: YOUR NAME\nだけにしておくことを推奨します。\n\n\n\n\nコードチャンク\nコードチャンクはRやほかの言語のコードが入る領域で、コンパイルするとコードとその実行結果が表示されます。\n``` (バックスラッシュ3つ)のあとに中括弧{}をいれ、中括弧の中に使いたい言語の名前を書きます。コードの終わりは再びバックスラッシュ3つ```を入れます。\nRの場合は ```{r}と```の間にコードを書きます。\n例えば\n```{r}\nlibrary(ggplot2)\n\nggplot(mpg, aes(displ, hwy, colour = class)) +\n  geom_point()\n```\nと書き, 実行すると以下のようなグラフがレポートに生成されます．\n\n\nCode\nlibrary(ggplot2)\n\nggplot(mpg, aes(displ, hwy, colour = class)) +\n  geom_point()\n\n\n\n\n\n\n\n\n\nまた，コードチャンクの先頭にオプションをつけることができます。主なものに\n#| echo: false\n#| message: false\n#| warning: false\n#| include: false\nがあります。それぞれの意味は以下の通りです。\n\necho: false: コードを本文に表示しない（実行はする）。\nmessage: false: パッケージ読み込み時など、実行時の “message” を本文に表示させない。\nwarning: false: エラーなどの警告（warnings）を本文に表示させない。\ninclude: false: チャンクそのものを「文書に含めない」。パッケージ読み込みなど、裏方処理用につかう。\n\ntrueで逆になります。デフォルトはtrueです。\n\n\nテキスト\nQuartoでは文章を「Markdown」という形式にのっとって書いていきます。レポートを作るだけなら平文の書き方、見出しのつけ方、数式の書き方がわかっていれば十分です。\n\n平文\n文章はそのまま打ち込みます．\nあのイーハトーヴォのすきとおった風、夏でも底に冷たさをもつ青いそら、うつくしい森で飾られたモリーオ市、郊外のぎらぎらひかる草の波。\n\n\n見出し\n#を使って全部で6段階の見出しをつけることができます。#のあとにはスペースを入れてつけたい見出しを書きます。\n# １番大きい\n\n## 2番目に大きい\n\n### 3番目に...\n\n#### 4番目に...\n\n##### 5番目に...\n\n###### 1番小さい\n\n\n数式を入力する\n数式を入力するときは$を使います。数式の書き方は基本的にTeXと同じです。\n行内数式（inline math）\n文の途中に数式を入れるときは $...$ で囲みます。\n生産関数は $Y = A K^\\alpha L^{1-\\alpha}$ で表される。\n上のように書くと以下のように出力されます.\n生産関数は \\(Y = A K^\\alpha L^{1-\\alpha}\\) で表される。\n別行数式（display math）\n数式を独立させたいときは $$...$$ で囲みます。TeXでいう¥begin{equation}...¥end{equation}です。\n$$\ny = \\alpha + \\beta x + \\varepsilon\n$$\n上のように書くと以下のように出力されます.\n\\[\ny = \\alpha + \\beta x + \\varepsilon\n\\]\n複数行・整列（align環境など）\nTeX の align もそのまま使えます。alignは複数行の数式を並べて整列させます. & の位置で数式を揃え，\\\\ で両者を区切ります．\n$$\n\\begin{align}\nr_t & = \\alpha \\frac{Y_t}{K_t}, \\\\\nw_t & = (1-\\alpha)\\frac{Y_t}{L_t}\n\\end{align}\n$$\n\\[\n\\begin{align}\nr_t & = \\alpha \\frac{Y_t}{K_t}, \\\\\nw_t & = (1-\\alpha)\\frac{Y_t}{L_t}\n\\end{align}\n\\]\n基本的にはTeXの数式記号が使えるのでTeXの資料を参照するといいと思います。\n\nギリシャ文字一覧とLaTeXでの出力方法\n等号・不等号・近似記号に関するコマンド107個一覧\n四則演算(掛け算・割り算など)のコマンド16個一覧\n大型演算子20個まとめ\n定義済み関数(max,lim,exp,log,sin等)38個一覧\n\n\n\n数式の引用\n数式に番号をつけて後で引用したい場合は$$...$$のうしろに{#eq-}という形で名前を付けます．例えば\n$$\nY = A K^\\alpha L^{1-\\alpha}\n$$ {#eq-cobb-douglas}\n\\[\nY = A K^\\alpha L^{1-\\alpha}\n\\tag{1}\\]\nとして,\n生産関数は @eq-cobb-douglas で表される.\nと書くと,\n\n生産関数は Equation 1 で表される.\n\nという形で数式を引用することができます．"
+  },
+  {
+    "objectID": "Macro1-TA-Session-1.html#quartoによるレポートの作成",
+    "href": "Macro1-TA-Session-1.html#quartoによるレポートの作成",
+    "title": "RとQuartoを使ってレポートを書く 1",
+    "section": "Quartoによるレポートの作成",
+    "text": "Quartoによるレポートの作成\nマクロ経済学Iでは講義websiteに書かれているように, 課題レポートをQuartoで作成します．Google Classroom 上でPDFレポートとqmdファイルをアップロードし，提出します．\nここからはQuartoを用いてPDFを出力する方法を見ていきます．ここではコードを含まないqmdファイルを実際にPDFにしてみましょう. 第2回TAセッションの最後にRコードを含めたqmdファイルを実際にPDFにしてみます．\npractice1.qmd を使います．\nこのqmdファイルをPDFに変換するなら, ターミナルに\nquarto render practice1.qmd\nと打ち込みます．すると，qmdファイルがPDFに変換されます．RStudio や Positron なら Render ボタンを使います．\n\nQuartoについての参考文献\nQuartoについてわからないことがあった場合はまずは公式websiteのGuideを見ることをお勧めします．\nまた，私たちのR というサイトの中にあるQuartoについての解説 (Quarto [基礎]) も参考になります．"
+  },
+  {
+    "objectID": "Macro1-TA-Session-1.html#rとは",
+    "href": "Macro1-TA-Session-1.html#rとは",
+    "title": "RとQuartoを使ってレポートを書く 1",
+    "section": "Rとは",
+    "text": "Rとは\n\nRは統計やデータ分析によく使われる，無料で使えるプログラミング言語です。\nRという名前は二人の開発者 Ross Ihaka と Robert Clifford Gentleman のイニシャルに由来するそうです.\n2026年度のマクロ経済学1ではこのRを使ってマクロモデルの数値計算などをしていきます．\nTAセッション1と2では，課題を解くために必要なRの最低限の知識を解説します．\n\nより詳しい内容や発展的な部分は以下のサイトや本を参考にしてください．\n\n\n\nRの参考資料\n\n私たちのR"
+  },
+  {
+    "objectID": "Macro1-TA-Session-1.html#rの基礎",
+    "href": "Macro1-TA-Session-1.html#rの基礎",
+    "title": "RとQuartoを使ってレポートを書く 1",
+    "section": "Rの基礎",
+    "text": "Rの基礎\nTAセッション第1回ではRの基礎知識として\n\n入力記法\n四則演算\n変数とデータ型\n\nを扱います。その他の内容は第2回でやります。\n\n基本的な入力記法\nRでは一般的に, 変数への数値代入に &lt;- を使用します.\nx &lt;- 10\ny &lt;- 20\nz &lt;- x + y\n\nprint(z) # [1] 30\n\n\nCode\nx &lt;- 10\ny &lt;- 20\nz &lt;- x + y\n\nprint(z)\n\n\n[1] 30\n\n\n\n\n変数とデータ型\nRでは数値や文字列などに型というものがつきます. 例えば\nx &lt;- 3.14 # \"double\"\ny &lt;- TRUE   # \"logical\"\ns &lt;- \"hello\"  # \"character\"\nはそれぞれ\n\n\nCode\nx &lt;- 10\ntypeof(x)\n\n\n[1] \"double\"\n\n\nCode\n# \"double\"\n\nx &lt;- \"Hello\"\ntypeof(x)\n\n\n[1] \"character\"\n\n\nCode\n# \"character\"\n\nx &lt;- TRUE\ntypeof(x)\n\n\n[1] \"logical\"\n\n\nCode\n# \"logical\"\n\n\nという型を持っています. 変数の型は typeof() で確認できます.\n\n型とは何か\n型（type）とは「値の種類を表すラベル」です。すべての値には「型」(type) があります。\nこれは「その値がどう扱われるべきか」を R が理解するための情報となります。\n私たちが3などの数字やHelloと打った時、内部でPCは\n0000 0001 0010 0110\nのような数字の羅列を見ています。\n0000 0001 0010 0110\nが「文字」なのか「数字なのか」などによってPCは扱い方を変える必要があります。そのための情報を与えるのが「型」というわけです。\n\n\n\n基本的な型の例\nA &lt;- 3.14      # double（倍精度浮動小数点数）\nB &lt;- 10        # double（倍精度浮動小数点数）\nC &lt;- 10L       # integer（整数）\nD &lt;- TRUE      # logical（真偽値）\nE &lt;- 3 + 4i    # complex（複素数）\nF &lt;- \"hello\"   # character（文字列）\nG &lt;- 'x'       # character（文字列）\n\n\nCode\nA &lt;- 3.14      # double（倍精度浮動小数点数）\nB &lt;- 10        # double（倍精度浮動小数点数）\nC &lt;- 10L       # integer（整数）\nD &lt;- TRUE      # logical（真偽値）\nE &lt;- 3 + 4i    # complex（複素数）\nF &lt;- \"hello\"   # character（文字列）\nG &lt;- 'x'       # character（文字列）\n\ncat(\"A =\", A, \", typeof(A) =\", typeof(A), \"\\n\")\n\n\nA = 3.14 , typeof(A) = double \n\n\nCode\ncat(\"B =\", B, \", typeof(B) =\", typeof(B), \"\\n\")\n\n\nB = 10 , typeof(B) = double \n\n\nCode\ncat(\"C =\", C, \", typeof(C) =\", typeof(C), \"\\n\")\n\n\nC = 10 , typeof(C) = integer \n\n\nCode\ncat(\"D =\", D, \", typeof(D) =\", typeof(D), \"\\n\")\n\n\nD = TRUE , typeof(D) = logical \n\n\nCode\ncat(\"E =\", E, \", typeof(E) =\", typeof(E), \"\\n\")\n\n\nE = 3+4i , typeof(E) = complex \n\n\nCode\ncat(\"F =\", F, \", typeof(F) =\", typeof(F), \"\\n\")\n\n\nF = hello , typeof(F) = character \n\n\nCode\ncat(\"G =\", G, \", typeof(G) =\", typeof(G), \"\\n\")\n\n\nG = x , typeof(G) = character \n\n\ndouble と integer の違いに注意してください. Rでは整数値であってもデフォルトでは double 型となります. integer 型として定義するには数値の末尾に L を付けます.\n\n\n四則演算\nRでは加算, 減算, 乗算, 除算などの算術演算を行うことができます. 演算に用いる記号を演算子（operator）と呼びます.\n2 + 3         # 足し算\n8 - 5         # 引き算\n4 * 2         # 掛け算\n40 / 5        # 除算\n40 %/% 5      # 整数除算\n2 ^ 3         # べき乗\n12 %% 5       # 剰余\n\n\nCode\n2 + 3\n\n\n[1] 5\n\n\nCode\n8 - 5\n\n\n[1] 3\n\n\nCode\n4 * 2\n\n\n[1] 8\n\n\nCode\n2 ^ 3\n\n\n[1] 8\n\n\nCode\n40 / 5\n\n\n[1] 8\n\n\nCode\n40 %/% 5\n\n\n[1] 8\n\n\nCode\n12 %% 5\n\n\n[1] 2\n\n\n除算と整数除算の違いは, 商の小数部分を残すかどうかです.\n17 / 5 # [1] 3.4\n17 %/% 5 # [1] 3\n\n\nCode\n17 / 5\n\n\n[1] 3.4\n\n\nCode\n17 %/% 5\n\n\n[1] 3\n\n\n\n\nその他の数学的な計算\n平方根, 指数関数, 対数関数などをRにあらかじめ用意されている関数を使って計算できます.\nsqrt(16)           # 平方根\nabs(-5)            # 絶対値\nexp(2)             # 指数関数\nlog(exp(1))        # 自然対数\nlog10(100)         # 常用対数\nlog2(8)            # 2を底とする対数\nlog(81, base = 3)  # 3を底とする対数\nsin(pi / 2)        # 正弦\ncos(pi)            # 余弦\ntan(pi / 4)        # 正接\n\n\nCode\nsqrt(16)\n\n\n[1] 4\n\n\nCode\nabs(-5)\n\n\n[1] 5\n\n\nCode\nexp(2)\n\n\n[1] 7.389056\n\n\nCode\nlog(exp(1))\n\n\n[1] 1\n\n\nCode\nlog10(100)\n\n\n[1] 2\n\n\nCode\nlog2(8)\n\n\n[1] 3\n\n\nCode\nlog(81, base = 3)\n\n\n[1] 4\n\n\nCode\nsin(pi / 2)\n\n\n[1] 1\n\n\nCode\ncos(pi)\n\n\n[1] -1\n\n\nCode\ntan(pi / 4)\n\n\n[1] 1"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "TA Session 資料",
+    "section": "",
+    "text": "TA Sessionの解説資料です。\n\n\n\nMaterial\nTopic\n\n\n\n\nSetup\nQuarto, R, VSCode のセットアップ\n\n\nTAセッション第1回\nRとQuartoを使ってレポートを書く 1\n\n\n\n\n\n\n\nTAセッションには2種類あります。\n\nQ&Aセッション: 授業内容についての質問について回答します。\n課題解説セッション: 課題の解説を行います。\n\n\n\n\n\n\n\n特に記述がない場合は金曜日3限 (13:20～14:50)にオンラインの形式で行います。\n\n\n\n日付\n曜日\n時限\n\n\n\n\n\n12/11\n金\n3限\n\n\n\n12/18\n金\n3限\n\n\n\n12/25\n金\n3限\n\n\n\n1/8\n金\n3限\n\n\n\n1/22\n金\n3限\n\n\n\n1/29\n金\n3限\n\n\n\n\nまた，メールで連絡していただいても結構です．メールアドレスはbeef+に書いています．\n\n\n\n\n\n\n\n\n\n\n\n\n回\n日時\n教室\n内容\n\n\n\n\nTAセッション第1回\n12/2（水）3限（13:20～14:50）\nアカデミア館502\n課題提出に必要なRおよびQuartoの基礎的な知識について説明します。\n\n\nTAセッション第2回\n12/9（水）3限（13:20～14:50）\nアカデミア館502\n課題提出に必要なRおよびQuartoの基礎的な知識について説明します。\n\n\nTAセッション第3回\n12/23（水）3限（13:20～14:50）\nアカデミア館502\nRBCモデルに関する課題解説\n\n\nTAセッション第4回\n1/13（水）4限（15:10～17:10）\n本館324\nNKモデルに関する課題解説\n\n\nTAセッション第5回\n1/27（水）3限（13:20～14:50）\nアカデミア館502\nサーチ&マッチングモデルに関する課題解説\n\n\n\n\n\n\nQ&AセッションはGoogle Meetを使用します。\n以下のリンクを使って入室してください。\nTAセッションのオンラインリンク"
+  },
+  {
+    "objectID": "index.html#taセッションについて",
+    "href": "index.html#taセッションについて",
+    "title": "TA Session 資料",
+    "section": "",
+    "text": "TAセッションには2種類あります。\n\nQ&Aセッション: 授業内容についての質問について回答します。\n課題解説セッション: 課題の解説を行います。"
+  },
+  {
+    "objectID": "index.html#taセッションの日程",
+    "href": "index.html#taセッションの日程",
+    "title": "TA Session 資料",
+    "section": "",
+    "text": "特に記述がない場合は金曜日3限 (13:20～14:50)にオンラインの形式で行います。\n\n\n\n日付\n曜日\n時限\n\n\n\n\n\n12/11\n金\n3限\n\n\n\n12/18\n金\n3限\n\n\n\n12/25\n金\n3限\n\n\n\n1/8\n金\n3限\n\n\n\n1/22\n金\n3限\n\n\n\n1/29\n金\n3限\n\n\n\n\nまた，メールで連絡していただいても結構です．メールアドレスはbeef+に書いています．\n\n\n\n\n\n\n\n\n\n\n\n\n回\n日時\n教室\n内容\n\n\n\n\nTAセッション第1回\n12/2（水）3限（13:20～14:50）\nアカデミア館502\n課題提出に必要なRおよびQuartoの基礎的な知識について説明します。\n\n\nTAセッション第2回\n12/9（水）3限（13:20～14:50）\nアカデミア館502\n課題提出に必要なRおよびQuartoの基礎的な知識について説明します。\n\n\nTAセッション第3回\n12/23（水）3限（13:20～14:50）\nアカデミア館502\nRBCモデルに関する課題解説\n\n\nTAセッション第4回\n1/13（水）4限（15:10～17:10）\n本館324\nNKモデルに関する課題解説\n\n\nTAセッション第5回\n1/27（水）3限（13:20～14:50）\nアカデミア館502\nサーチ&マッチングモデルに関する課題解説\n\n\n\n\n\n\nQ&AセッションはGoogle Meetを使用します。\n以下のリンクを使って入室してください。\nTAセッションのオンラインリンク"
+  },
+  {
+    "objectID": "Macro1-TA-Setup.html",
+    "href": "Macro1-TA-Setup.html",
+    "title": "Quarto, R, VSCodeのセットアップ方法",
+    "section": "",
+    "text": "Quarto、R、VScodeをPC上で使うための準備をしていきます。\n\nWindowsとMacを例に解説していきます。\n\n流れとしては\n\nR のインストールと基本設定\n\nQuarto 環境の構築\n\nVSCode での統合開発環境（IDE）の設定\n\nR + Quarto + VSCode の連携確認\n\nという感じです。"
+  },
+  {
+    "objectID": "Macro1-TA-Setup.html#r",
+    "href": "Macro1-TA-Setup.html#r",
+    "title": "Quarto, R, VSCodeのセットアップ方法",
+    "section": "R",
+    "text": "R\nダウンロードととインストール\nR本体のインストールには、rig というRのバージョン管理ツールを使います。\nrigを使うと、Rのインストールだけでなく、複数のRバージョンの管理や、普段使用するRのバージョンの切り替えも簡単に行えます。\nWindowsでは、PowerShellから winget を使ってrigをインストールするのが簡単です。\nPowerShellを開いて、\nwinget install posit.rig\nを実行してください。インストールが終わったら、一度PowerShellを閉じて、もう一度開きます。\nrig --version\nを実行してバージョン情報が表示されれば、rigのインストールは成功です。\n次にrigを使って、Rをインストールします。\nrig add release\n続いて、インストールしたRをデフォルトとして設定します。\nrig default release\nインストールされているRを確認するには\nrig list\nを実行します。"
+  },
+  {
+    "objectID": "Macro1-TA-Setup.html#quarto",
+    "href": "Macro1-TA-Setup.html#quarto",
+    "title": "Quarto, R, VSCodeのセットアップ方法",
+    "section": "Quarto",
+    "text": "Quarto\nダウンロードとインストール\n公式サイトからダウンロードします。\n\nQuartoの公式サイトからWindowsを選択してダウンロードします。\n\nうまくインストールできていれば、PowerShellで\nquarto check\nを実行すると\n[✓] Checking Quarto installation......OK\n[✓] Checking Julia engine............OK\nのような結果が返ってくるはずです。"
+  },
+  {
+    "objectID": "Macro1-TA-Setup.html#vscode",
+    "href": "Macro1-TA-Setup.html#vscode",
+    "title": "Quarto, R, VSCodeのセットアップ方法",
+    "section": "VScode",
+    "text": "VScode\nQuarto+Juliaを動かす環境はいろいろありますが、今回はVScodeを使います。\nほかのものが使いたい場合はQuartoの公式サイトを参照してください。\nダウンロードととインストール\n\nVisual Studio Code公式サイトよりWindows版を選択してダウンロード。\n\n拡張機能 (Extensions) の導入\nおすすめ拡張機能\n\n“R”: Rの実行・コード補完・構文チェックの補助\n“Quarto”: Quarto (.qmd) の編集・プレビュー・レンダリングの補助\n“Markdown All in One”: Markdownの書式補助\n\nR拡張機能を利用するために、Rのコンソールで以下のコマンドを実行しておきます。\ninstall.packages(\"languageserver\")\nインストール方法: Ctrl+Shift+X → 検索バーで拡張機能名を入力 → Install"
+  },
+  {
+    "objectID": "Macro1-TA-Setup.html#rの動作確認",
+    "href": "Macro1-TA-Setup.html#rの動作確認",
+    "title": "Quarto, R, VSCodeのセットアップ方法",
+    "section": "Rの動作確認",
+    "text": "Rの動作確認\n実行ファイル作成\n\nVSCode 左上の「新しいファイル」アイコンをクリック\n右下で「言語モードを選択」→ Rを選ぶ\n名前をつけて保存（例：hello.R）\n\nhello.R を作成して以下を記述：\nprint(\"Hello, R from VSCode!\")\nコードにカーソルを合わせて Ctrl + Enter （Macの場合は Cmd + Enter）で実行します。\nRターミナルに\n[1] \"Hello, R from VSCode!\"\nと表示されれば成功です。"
+  },
+  {
+    "objectID": "Macro1-TA-Setup.html#r-1",
+    "href": "Macro1-TA-Setup.html#r-1",
+    "title": "Quarto, R, VSCodeのセットアップ方法",
+    "section": "R",
+    "text": "R\nインストール\n\nRの公式サイト (CRAN) にアクセスします。\n自分のMacに対応するインストーラ (.pkg) をダウンロードします。\n\nApple Silicon (M1, M2, M3など) 搭載のMac：arm64版\nIntel搭載のMac：x86_64版\n\nダウンロードしたファイルを開き、画面の指示に従ってインストールします。\n\nMacのチップの種類は、画面左上のAppleメニューから「このMacについて」を選択すると確認できます。\n動作確認\nターミナルを開き、以下のコマンドを実行します。\nR --version\nRのバージョンが表示されれば成功です。\nR拡張機能を利用するために、Rのコンソールで以下のコマンドを実行しておきます。\ninstall.packages(\"languageserver\")"
+  },
+  {
+    "objectID": "Macro1-TA-Setup.html#quarto-1",
+    "href": "Macro1-TA-Setup.html#quarto-1",
+    "title": "Quarto, R, VSCodeのセットアップ方法",
+    "section": "Quarto",
+    "text": "Quarto\nインストール\n\nQuartoの公式サイトにアクセスします。\nmacOS用のインストーラ (.pkg) をダウンロードします。\nダウンロードしたファイルを開き、画面の指示に従ってインストールします。\n\n動作確認\nターミナルで以下のコマンドを実行します。\nquarto --version\nQuartoのバージョンが表示されれば成功です。\n続いて、QuartoとRの連携を確認します。\nquarto check knitr\nRおよびKnitrの実行環境に問題がなければ成功です。"
+  },
+  {
+    "objectID": "Macro1-TA-Setup.html#vscode-1",
+    "href": "Macro1-TA-Setup.html#vscode-1",
+    "title": "Quarto, R, VSCodeのセットアップ方法",
+    "section": "VSCode",
+    "text": "VSCode\nインストール\n\nVSCodeの公式サイトにアクセスします。\nmacOS版をダウンロードします。\nダウンロードしたファイルを展開します。\nVisual Studio Code.appをアプリケーション (Applications) フォルダにドラッグ&ドロップします。\nアプリケーションフォルダからVSCodeを起動します。\n\n拡張機能 (Extensions) の導入\nおすすめ拡張機能\n\n“R”: Rの実行・コード補完・構文チェックの補助\n“Quarto”: Quarto (.qmd) の編集・プレビュー・レンダリングの補助\n“Markdown All in One”: Markdownの書式補助\n\nインストール方法: ⌘ + Shift + X → 検索バーで拡張機能名を入力 → Install\nその後の基本的な動作確認はWindows版と同じです。"
+  }
+]
