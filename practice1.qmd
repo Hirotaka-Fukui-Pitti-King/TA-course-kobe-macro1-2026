@@ -1,0 +1,129 @@
+---
+title: "QuartoからPDF出力: 練習1"
+author: "氏名 (学籍番号)"
+date: today
+date-format: "YYYY年M月D日"
+lang: ja
+format:
+  typst:
+    papersize: a4
+number-sections: true
+number-depth: 2
+brand:
+  typography:
+    base: Noto Serif JP
+    headings: Noto Sans JP
+# The report shows results only: no code, warnings or messages.
+execute:
+  echo: false
+  warning: false
+  message: false
+crossref:
+  fig-title: "図"
+  fig-prefix: "図"
+  tbl-title: "表"
+  tbl-prefix: "表"
+  eq-title: "式"
+  eq-prefix: "式"
+---
+
+見出し，平文，数式を書いてamdファイルからPDFを生成してみましょう．この練習では，ソロー成長モデル (Solow Growth Model) を題材として，通常の文章，見出し，文中の数式 (inline math)，独立した行に表示する数式 (display math) の書き方を学びます．
+
+QMDファイルを保存し，Renderを実行してPDFを生成しましょう．
+
+# ソロー成長モデル
+
+## 生産関数
+
+時間 $t$ における総生産量を $Y_t$，資本ストックを $K_t$，労働者数を $L_t$ とする．技術水準を $A>0$ とすると，Cobb–Douglas型生産関数は次式で与えられる．
+$$
+Y_t=A K_t^{\alpha} L_t^{1-\alpha},\quad 0<\alpha<1
+$$
+労働者1人あたりの資本と生産量を，それぞれ $k_t$ と $y_t$ と表す．
+$$
+k_t:=\frac{K_t}{L_t},\qquad y_t:=\frac{Y_t}{L_t}
+$$
+このとき，労働者1人あたりの生産関数は
+$$
+y_t=f(k_t)=Ak_t^\alpha
+$$
+となる．資本の限界生産力は正であるが，資本が増加するにつれて逓減する．
+$$
+\begin{aligned}
+f'(k)&=\alpha A k^{\alpha-1}>0,\\
+f''(k)&=\alpha(\alpha-1)Ak^{\alpha-2}<0.
+\end{aligned}
+$$
+
+## 資本の蓄積
+
+生産量のうち貯蓄に回る割合を $s\in(0,1)$，資本の減耗率を $\delta>0$，人口成長率を $n\geq 0$ とする．時間に関する微分を $\dot{k}_t:=dk_t/dt$ と表すと，労働者1人あたりの資本の変化は
+$$
+\dot{k}_t=sAk_t^\alpha-(n+\delta)k_t
+$$ {#eq-solow-accumulation}
+で与えられる．@eq-solow-accumulation の右辺が正であれば，労働者1人あたりの資本は増加する．
+
+## 定常状態
+
+定常状態における労働者1人あたりの資本を $k^*$ とする．定常状態では $\dot{k}_t=0$ であるため，
+$$
+\begin{aligned}
+sA(k^*)^\alpha&=(n+\delta)k^*,\\
+(k^*)^{1-\alpha}&=\frac{sA}{n+\delta},\\
+k^*&=\left(\frac{sA}{n+\delta}\right)^{\frac{1}{1-\alpha}}
+\end{aligned}
+$$
+を得る．貯蓄率が高いほど，定常状態における資本は多くなる．
+$$
+\frac{\partial k^*}{\partial s}=\frac{k^*}{(1-\alpha)s}>0
+$$
+
+## 黄金律の資本水準
+
+定常状態における労働者1人あたりの消費を $c^*$ とする．定常状態を維持するために必要な投資は $(n+\delta)k^*$ であるから，消費は
+$$
+c^*=A(k^*)^\alpha-(n+\delta)k^*
+$$ {#eq-solow-consumption}
+で表される．定常状態における消費を最大にする資本水準 $k^{\mathrm{GR}}$ を黄金律 (Golden Rule) の資本水準と呼ぶ．黄金律の資本水準は以下の最大化問題の解である．
+$$
+\max_{k\geq 0}\left\{Ak^\alpha-(n+\delta)k\right\}
+$$
+@eq-solow-consumption に対応する一階条件は，
+$$
+\alpha A(k^{\mathrm{GR}})^{\alpha-1}-(n+\delta)=0,
+$$
+である．したがって，黄金律の資本水準とそれを実現する貯蓄率 $s^{\mathrm{GR}}$ は
+$$
+\begin{aligned}
+k^{\mathrm{GR}}&=\left(\frac{\alpha A}{n+\delta}\right)^{\frac{1}{1-\alpha}},\\
+s^{\mathrm{GR}}&=\alpha
+\end{aligned}
+$$
+となる．例えば，$\alpha=1/3$ であれば，$s^{\mathrm{GR}}\approx 0.333$ である．
+
+## 技術進歩と経済成長
+
+次に，労働増大的な技術進歩が存在する経済を考える．技術水準を $B_t$，その成長率を $g>0$ とする．初期の技術水準を $B_0>0$ とすれば，
+$$
+B_t=B_0\exp(gt),\qquad \frac{d\log B_t}{dt}=g
+$$
+である．この経済の生産関数を
+$$
+Y_t=K_t^\alpha \left(B_t L_t\right)^{1-\alpha}
+$$
+とする．効率労働1単位あたりの資本と生産量を，それぞれ $\widetilde{k}_t$ と $\widetilde{y}_t$ と定義する．
+$$
+\begin{aligned}
+\widetilde{k}_t&:=\frac{K_t}{B_t L_t},\\
+\widetilde{y}_t&:=\frac{Y_t}{B_t L_t}=\widetilde{k}_t^\alpha.
+\end{aligned}
+$$
+効率労働1単位あたりの資本の変化は
+$$
+\dot{\widetilde{k}}_t=s\widetilde{k}_t^\alpha-(n+g+\delta)\widetilde{k}_t
+$$
+で与えられる．定常状態では
+$$
+\lim_{t\to\infty}\widetilde{k}_t=\widetilde{k}^*=\left(\frac{s}{n+g+\delta}\right)^{\frac{1}{1-\alpha}}
+$$
+となる（ただし $\widetilde{k}_0>0$ とする）．この状態では労働者1人あたりの生産量は一定の成長率 $g$ で成長する．
